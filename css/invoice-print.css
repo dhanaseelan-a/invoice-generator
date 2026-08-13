@@ -1,0 +1,237 @@
+/* =========================================================
+   A4 Invoice Print Layout
+   Exact reproduction for preview, print, and PDF
+   ========================================================= */
+
+.invoice-a4 {
+  --fs-base: 11px;
+  width: 794px;            /* A4 at 96dpi */
+  min-height: 1123px;      /* A4 height at 96dpi */
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--fs-base);
+  color: #000;
+  line-height: 1.3;
+  box-sizing: border-box;
+  position: relative;
+  padding: 15px; /* Adds space outside the inv-outer box */
+}
+
+.invoice-a4 *,
+.invoice-a4 *::before,
+.invoice-a4 *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- TAX INVOICE — Standalone centered title ---------- */
+.inv-title-standalone {
+  text-align: center;
+  font-size: calc(var(--fs-base) + 5px);
+  font-weight: bold;
+  letter-spacing: 2px;
+  padding: 10px 0 6px;
+}
+
+/* ---------- Outer border ---------- */
+.inv-outer {
+  border: 1.5px solid #000;
+  width: 100%;
+}
+
+/* ---------- Seller (left) + Customer (right) ---------- */
+.inv-details {
+  display: flex;
+  border-bottom: 1px solid #000;
+  font-size: calc(var(--fs-base) - 1px);
+  line-height: 1.5;
+}
+
+.inv-details-left {
+  flex: 1;
+  padding: 8px 10px;
+  border-right: 1px solid #000;
+}
+
+.inv-details-right {
+  flex: 1;
+  padding: 8px 10px;
+}
+
+.inv-seller-name {
+  font-size: calc(var(--fs-base) + 3px);
+  font-weight: bold;
+  margin-bottom: 2px;
+  letter-spacing: 0.3px;
+}
+
+.inv-detail-row {
+  margin-bottom: 1px;
+}
+
+/* ---------- Invoice No | Mode | Date — single row ---------- */
+.inv-info-row {
+  display: flex;
+  border-bottom: 1px solid #000;
+  font-size: calc(var(--fs-base) - 1px);
+}
+
+.inv-info-cell {
+  padding: 5px 10px;
+}
+
+.inv-info-left {
+  flex: 1;
+  text-align: left;
+  border-right: 1px solid #000;
+}
+
+.inv-info-center {
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid #000;
+}
+
+.inv-info-right {
+  flex: 1;
+  text-align: right;
+}
+
+/* ---------- Product Table ---------- */
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Header cells — full borders */
+.inv-table th {
+  border: 1px solid #000;
+  border-top: none;          /* continuous from info-row */
+  padding: 4px 3px;
+  font-size: calc(var(--fs-base) - 1px);
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+  background: #fff;
+}
+
+.inv-table th:first-child {
+  border-left: none;
+}
+
+.inv-table th:last-child {
+  border-right: none;
+}
+
+/* Body cells — vertical borders ONLY, no horizontal lines between rows */
+.inv-table td {
+  border-left: 1px solid #000;
+  border-right: none;
+  border-top: none;
+  border-bottom: none;
+  padding: 3px 4px;
+  font-size: calc(var(--fs-base) - 1px);
+  text-align: right;
+  vertical-align: middle;
+}
+
+/* Last column gets right border from .inv-outer */
+.inv-table td:last-child {
+  border-right: none;
+}
+
+/* First column left border merges with outer */
+.inv-table td:first-child {
+  border-left: none;
+}
+
+/* Text alignment helpers */
+.inv-table td.t-left   { text-align: left; }
+.inv-table td.t-center { text-align: center; }
+
+/* Column widths */
+.inv-col-sno     { width: 44px; }
+.inv-col-desc    { width: 175px; }
+.inv-col-hsn     { width: 70px; }
+.inv-col-mrp     { width: 60px; }
+.inv-col-qty     { width: 54px; }
+.inv-col-free    { width: 36px; }
+.inv-col-rate    { width: 66px; }
+.inv-col-dis     { width: 50px; }
+.inv-col-taxable { width: 70px; }
+.inv-col-gst     { width: 44px; }
+.inv-col-amount  { width: 70px; }
+
+/* Blank filler rows */
+.inv-table tr.blank-row td {
+  height: 22px;
+}
+
+/* ---------- Footer rows ---------- */
+.inv-footer-row {
+  display: flex;
+  border-top: 1px solid #000;
+  font-size: var(--fs-base);
+}
+
+.inv-footer-row .inv-f-label {
+  flex: 1;
+  padding: 4px 10px;
+  text-align: right;
+  border-right: 1px solid #000;
+}
+
+.inv-footer-row .inv-f-value {
+  width: 120px;
+  padding: 4px 10px;
+  text-align: right;
+}
+
+.inv-footer-row.inv-total-row {
+  font-weight: bold;
+  font-size: calc(var(--fs-base) + 1px);
+  border-top: 1.5px solid #000;
+}
+
+/* ---------- Amount in Words + Seller Name ---------- */
+.inv-words-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: calc(var(--fs-base) - 1px);
+  padding: 6px 10px;
+  border-top: 1px solid #000;
+}
+
+.inv-words-text {
+  font-style: italic;
+}
+
+.inv-words-seller {
+  font-weight: bold;
+  font-size: var(--fs-base);
+  text-align: right;
+}
+
+/* ---------- Print-specific overrides ---------- */
+@media print {
+  .invoice-a4 {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 0;
+    page-break-after: always;
+    box-shadow: none;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+}
+
+/* ---------- Shadow for on-screen preview ---------- */
+@media screen {
+  .invoice-a4 {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+}

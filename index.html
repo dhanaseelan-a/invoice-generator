@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="description" content="Mobile-first Tax Invoice Generator with GST support. Create, save, and print professional A4 tax invoices from your phone.">
+  <meta name="theme-color" content="#1a73e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Tax Invoice Generator</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/invoice-print.css">
+</head>
+<body>
+
+  <div id="app">
+    <!-- ===== SCREENS ===== -->
+    <div id="screen-home" class="screen active"></div>
+    <div id="screen-form" class="screen"></div>
+    <div id="screen-preview" class="screen"></div>
+    <div id="screen-invoices" class="screen"></div>
+    <div id="screen-settings" class="screen"></div>
+
+    <!-- ===== PRODUCT MODAL ===== -->
+    <div id="product-modal" class="modal-overlay"></div>
+
+    <!-- ===== CONFIRM DIALOG ===== -->
+    <div id="confirm-dialog" class="confirm-overlay">
+      <div class="confirm-dialog">
+        <h3 class="confirm-title"></h3>
+        <p class="confirm-message"></p>
+        <div class="confirm-dialog-actions">
+          <button class="confirm-no" style="background:#f1f3f4;color:#202124;">Cancel</button>
+          <button class="confirm-yes" style="background:#d93025;color:#fff;">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== BOTTOM NAVIGATION ===== -->
+    <nav id="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" id="nav-home" onclick="App.Router.go('home')" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-item" id="nav-invoices" onclick="App.Router.go('invoices')" aria-label="Invoices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        <span>Invoices</span>
+      </button>
+
+      <button class="nav-item nav-new" id="nav-new" onclick="App.Router.go('form')" aria-label="New Invoice">
+        <div class="nav-icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="24" height="24">
+            <path d="M12 5v14m-7-7h14"/>
+          </svg>
+        </div>
+        <span>New</span>
+      </button>
+
+      <button class="nav-item" id="nav-settings" onclick="App.Router.go('settings')" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== HIDDEN PRINT AREA ===== -->
+  <div id="invoice-print-area" style="display:none;"></div>
+
+  <!-- ===== EXTERNAL LIBRARIES (PDF generation) ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <!-- ===== APPLICATION SCRIPTS (order matters) ===== -->
+  <script src="js/utils.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/invoice.js"></script>
+  <script src="js/invoice-renderer.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/ui-home.js"></script>
+  <script src="js/ui-form.js"></script>
+  <script src="js/ui-preview.js"></script>
+  <script src="js/ui-invoices.js"></script>
+  <script src="js/ui-settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
